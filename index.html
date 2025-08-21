@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Responsive Portfolio</title>
+    <link rel="stylesheet" href="styles.css" />
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+      integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+  </head>
+  <body>
+    <header class="header">
+      <a href="#home" class="logo">Leinier Lázaro Rodríguez Hernández</a>
+      <i id="menu-icono" class="fa-solid fa-bars"></i>
+      <nav class="navbar">
+        <a href="#home" class="active" data-i18n="nav_home">Home</a>
+        <a href="#services" data-i18n="nav_services">Services</a>
+        <a href="#skills" data-i18n="nav_skills">Skills</a>
+        <a href="#experience" data-i18n="nav_experience">Experience</a>
+        <a href="#contact" data-i18n="nav_contact">Contact</a>
+        <a href="Curriculum.pdf" data-i18n="nav_cv">Curriculum</a>
+
+        <!-- mueve el selector dentro del mismo nav -->
+        <div class="lang-switcher-container">
+          <select id="lang-switcher">
+            <option value="es">Español</option>
+            <option value="en">English</option>
+          </select>
+        </div>
+      </nav>
+    </header>
+
+    <section class="home" id="home">
+      <div class="home-img">
+        <img src="imagen.jpeg" alt="Mi foto de perfil" />
+      </div>
+      <div class="home-content">
+        <h1 data-i18n="home_hi">Hi, I'm <span>Leinier</span></h1>
+        <h3 class="typing-text">I'm a <span></span></h3>
+        <p data-i18n="home_intro">
+          Soy un joven programador que esta empezando en el mundo de la
+          programación, me gusta aprender y mejorar mis habilidades
+          constantemente. Me apasiona la tecnología y disfruto creando
+          soluciones innovadoras. He realizado varios proyectos personales y
+          colaborativos, y siempre estoy buscando nuevos desafíos para crecer
+          profesionalmente.
+        </p>
+        <div class="social-icons">
+          <a
+            class="social-icon"
+            href="https://www.linkedin.com/in/leinier-l%C3%A1zaro-rodriguez-hernandez-04b5982b1/"
+            ><i class="fa-brands fa-linkedin"></i
+          ></a>
+          <a class="social-icon" href="https://github.com/Lazaro605"
+            ><i class="fa-brands fa-github"></i
+          ></a>
+          <a class="social-icon" href="https://x.com/HernandezL6577"
+            ><i class="fa-brands fa-x-twitter"></i
+          ></a>
+          <a class="social-icon" href="#instagram"
+            ><i class="fa-brands fa-instagram"></i
+          ></a>
+        </div>
+        <a href="#contact" class="btn" data-i18n="btn_hire">Hire me</a>
+      </div>
+    </section>
+
+    <section class="services" id="services">
+      <h1 class="heading" data-i18n="services_heading">
+        My <span>Services</span>
+      </h1>
+      <div class="services-container">
+        <div class="service-box">
+          <div class="service-info">
+            <h4 data-i18n="desarrollador">Web Development</h4>
+            <p data-i18n="info-desarrollador">
+              Como desarrollador web, me especializo en crear sitios web
+              atractivos y funcionales. Utilizo tecnologías modernas como HTML,
+              CSS y JavaScript para construir interfaces de usuario interactivas
+              y responsivas. Además, tengo experiencia en el desarrollo de
+              aplicaciones web utilizando frameworks como Angular y Spring. Me
+              enfoco en la usabilidad y la experiencia del usuario, asegurando
+              que cada proyecto cumpla con los estándares de calidad y
+              rendimiento.
+            </p>
+          </div>
+        </div>
+        <div class="service-box">
+          <div class="service-info">
+            <h4 data-i18n="Diseño">UI / UX Design</h4>
+            <p data-i18n="info-Diseño">
+              Como diseñador UI/UX, me especializo en crear experiencias de
+              usuario intuitivas y atractivas. Utilizo herramientas como Figma y
+              Adobe XD para diseñar interfaces que no solo son visualmente
+              atractivas, sino también funcionales y fáciles de usar. Trabajo en
+              estrecha colaboración con desarrolladores y otros interesados para
+              garantizar que el diseño final cumpla con los requisitos del
+              usuario y los objetivos del negocio.
+            </p>
+          </div>
+        </div>
+        <div class="service-box">
+          <div class="service-info">
+            <h4 data-i18n="aplication">Application Development</h4>
+            <p data-i18n="info-aplication">
+              Como desarrollador de aplicaciones, me enfoco en crear soluciones
+              de software que satisfagan necesidades específicas de los
+              usuarios. Tengo experiencia en el desarrollo de aplicaciones
+              móviles para plataformas Android e iOS, utilizando tecnologías
+              como Android Studio. Mi enfoque implica comprender los requisitos
+              del usuario, diseñar interfaces intuitivas e implementar
+              funcionalidades robustas para ofrecer aplicaciones de alta
+              calidad.
+            </p>
+          </div>
+        </div>
+        <div class="service-box">
+          <div class="service-info">
+            <h4 data-i18n="diseñador">3D designer</h4>
+            <p data-i18n="info-diseñador">
+              Como diseñador 3D, me especializo en crear modelos y animaciones
+              3D detallados y realistas. Utilizo software como Blender para dar
+              vida a conceptos, ya sea para juegos, simulaciones o
+              visualizaciones. Mi trabajo implica comprender los requisitos de
+              cada proyecto, colaborar con otros miembros del equipo y asegurar
+              que el producto final cumpla con altos estándares de calidad y
+              creatividad.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="skills" id="skills">
+      <h2 class="heading" data-i18n="skills">Skills</h2>
+      <div class="skills-container">
+        <div class="skills-grid">
+          <div class="bar">
+            <div class="info">
+              <img
+                src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/java/java-original.svg"
+              />
+              <span>Java</span>
+            </div>
+          </div>
+          <div class="bar">
+            <div class="info">
+              <img
+                src="https://cdn.simpleicons.org/javascript/ffffff"
+                alt="Logo JavaScript"
+                width="48"
+                height="48"
+              />
+              <span>JavaScript</span>
+            </div>
+          </div>
+          <div class="bar">
+            <div class="info">
+              <img
+                src="https://cdn.simpleicons.org/angular/ffffff"
+                alt="Logo Angular"
+                width="48"
+                height="48"
+              />
+              <span>Angular</span>
+            </div>
+          </div>
+          <div class="bar">
+            <div class="info">
+              <img
+                src="https://cdn.simpleicons.org/python/3776AB"
+                alt="Logo Python"
+                width="48"
+                height="48"
+              />
+              <span>Python</span>
+            </div>
+          </div>
+          <div class="bar">
+            <div class="info">
+              <img
+                src="https://cdn.simpleicons.org/typescript/ffffff"
+                alt="Logo TypeScript"
+                width="64"
+                height="64"
+              />
+              <span>TypeScript</span>
+            </div>
+          </div>
+          <div class="bar">
+            <div class="info">
+              <img
+                src="https://cdn.simpleicons.org/figma/ffffff"
+                alt="Logo Figma"
+                width="64"
+                height="64"
+              />
+              <span>Figma</span>
+            </div>
+          </div>
+          <div class="bar">
+            <div class="info">
+              <div class="bar">
+                <div class="info">
+                  <img
+                    src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/spring/spring-original.svg"
+                  />
+                  <span>Spring</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="bar">
+            <div class="info">
+              <div class="bar">
+                <div class="info">
+                  <div class="skill-card">
+                    <img
+                      src="https://cdn.simpleicons.org/html5/ffffff"
+                      alt="Logo HTML5"
+                      width="64"
+                      height="64"
+                    />
+                    <span>HTML5</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="bar">
+            <div class="info">
+              <div class="bar">
+                <div class="info">
+                  <img
+                    src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg"
+                  />
+                  <span>CSS</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="bar">
+            <div class="info">
+              <div class="bar">
+                <div class="info">
+                  <img
+                    src="https://cdn.simpleicons.org/github/ffffff"
+                    alt="Logo GitHub"
+                    width="64"
+                    height="64"
+                  />
+                  <span>GitHub</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="bar">
+            <div class="info">
+              <div class="bar">
+                <div class="info">
+                  <img
+                    src="https://cdn.simpleicons.org/git/ffffff"
+                    alt="Logo Git"
+                    width="64"
+                    height="64"
+                  />
+                  <span>Git</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="bar">
+            <div class="info">
+              <div class="bar">
+                <div class="info">
+                  <img
+                    src="https://cdn.simpleicons.org/jhipster/ffffff"
+                    alt="Logo JHipster"
+                    width="64"
+                    height="64"
+                  />
+                  <span>JHipster</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="bar">
+            <div class="info">
+              <div class="bar">
+                <div class="info">
+                  <img
+                    src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/blender/blender-original.svg"
+                  />
+                  <span>Blender</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="bar">
+            <div class="info">
+              <div class="bar">
+                <div class="info">
+                  <img
+                    src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/androidstudio/androidstudio-original.svg"
+                  />
+                  <span>Android Studio</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="bar">
+            <div class="info">
+              <div class="bar">
+                <div class="info">
+                  <img
+                    src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mysql/mysql-original.svg"
+                  />
+                  <span>MySQL</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="bar">
+            <div class="info">
+              <div class="bar">
+                <div class="info">
+                  <img
+                    src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/bootstrap/bootstrap-original.svg"
+                  />
+                  <span>Bootstrap</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="bar">
+            <div class="info">
+              <div class="bar">
+                <div class="info">
+                  <img
+                    src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/bitbucket/bitbucket-original.svg"
+                  />
+                  <span>Bitbucket</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="bar">
+            <div class="info">
+              <div class="bar">
+                <div class="info">
+                  <img
+                    src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/gitlab/gitlab-original.svg"
+                  />
+                  <span>GitLab</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======= Experience ======= -->
+    <section class="experience" id="experience">
+      <h2 class="heading">My <span>Experience</span></h2>
+
+      <div class="timeline">
+        <!-- High School (Left) -->
+        <div class="container left">
+          <div class="content">
+            <div class="tag">
+              <h2 data-i18n="pre-university">Estudios preuniversitarios</h2>
+            </div>
+            <div class="desc">
+              <p data-i18n="pre-university_info">
+                Obtuve mi titulo de bachillerato y me esforcé por ser el mejor
+                de mi clase.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- University (Right) -->
+        <div class="container right">
+          <div class="content">
+            <div class="tag">
+              <h2 data-i18n="university">Universidad</h2>
+            </div>
+            <div class="desc">
+              <p data-i18n="university_info">
+                Empece como estudiante de ciencias medicas en la facultad de
+                Ciencias Medicas de la universidad de CCamaguey, Cuba. Termine
+                hasta mi tercer año donde adquiri conocimientos basicos de
+                anatomia, fisiologia y bioquimica.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- High School (Left) -->
+        <div class="container left">
+          <div class="content">
+            <div class="tag">
+              <h2 data-i18n="developer">Desarrollador Multiplataforma</h2>
+            </div>
+            <div class="desc">
+              <p data-i18n="developer-info">
+                Empece los estudios en el Instituto de CESUR para formarme como
+                Desarrollador Multiplataforma.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Internship (Right) -->
+        <div class="container right">
+          <div class="content">
+            <div class="tag">
+              <h2 data-i18n="first_job">Primer Trabajo</h2>
+            </div>
+            <div class="desc">
+              <p data-i18n="first_job_info">
+                Trabajando en la empresa de Melit en la cual realice proyectos
+                de desarrollo web con Angular y Spring Boot. Aprendí a trabajar
+                en equipo y a utilizar herramientas de control de versiones como
+                Git y Bitbucket junto con otros frameworks.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- ===== end Education ===== -->
+
+
+    <!--Contacto-->
+<section class="contact" id="contact">
+  <h2 class="heading">Contact <span>Me</span></h2>
+
+  <form
+    action="https://formspree.io/f/xrblwaez"
+    method="POST"
+    id="contact-form"
+  >
+    <div class="input-box">
+      <input type="text" name="name" placeholder="Your Name" required />
+      <input type="email" name="email" placeholder="Your Email" required />
+      <input type="text" name="info" placeholder="Info" required />
+    </div>
+
+    <textarea name="message" rows="8" placeholder="Your Message" required></textarea>
+
+    <!-- Honeypot anti-spam -->
+    <input type="text" name="_gotcha" style="display:none" />
+
+    <!-- (Opcional) Redirección tras enviar -->
+    <!-- <input type="hidden" name="_redirect" value="https://tu-dominio.com/gracias.html" /> -->
+
+    <input type="submit" value="Send Message" class="btn" />
+  </form>
+
+  <p id="form-status" aria-live="polite"></p>
+</section>
+
+
+    <footer class="footer">
+      <div class="social">
+        <a href="#" class="social-icon"
+          ><i class="fa-brands fa-facebook-f"></i
+        ></a>
+        <a href="#" class="social-icon"
+          ><i class="fa-brands fa-x-twitter"></i
+        ></a>
+        <a
+          href="https://www.linkedin.com/in/leinier-l%C3%A1zaro-rodriguez-hernandez-04b5982b1/"
+          class="social-icon"
+          ><i class="fa-brands fa-linkedin-in"></i
+        ></a>
+        <a href="https://github.com/Lazaro605" class="social-icon"
+          ><i class="fa-brands fa-github"></i
+        ></a>
+      </div>
+      <ul>
+        <li><a href="#">FAQ</a></li>
+        <li><a href="#">Service</a></li>
+        <li><a href="#">About</a></li>
+        <li><a href="#">Contact</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+      </ul>
+      <p class="copyright">© 2025. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>

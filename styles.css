@@ -1,0 +1,705 @@
+/* styles.css */
+
+/* Importar fuente */
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700&display=swap");
+
+/* Reset y valores globales */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  text-decoration: none;
+  outline: none;
+  scroll-behavior: smooth;
+  font-family: "Poppins", sans-serif;
+}
+
+:root {
+  --bg-color: #000;
+  --second-bg-color: #161616;
+  --text-color: #fff;
+  --main-color: #7b4bb7;
+}
+
+html {
+  font-size: 62.5%; /* 1rem = 10px */
+  overflow-x: hidden;
+}
+
+body {
+  background: var(--bg-color);
+  color: var(--text-color);
+}
+
+/* Scrollbar personalizado */
+html::-webkit-scrollbar {
+  width: 0.8rem;
+}
+html::-webkit-scrollbar-track {
+  background: var(--bg-color);
+}
+html::-webkit-scrollbar-thumb {
+  background: var(--main-color);
+}
+
+/* ================================
+   Header / Navegación
+   ================================ */
+.header {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  padding: 2rem 5%;
+  background: rgba(0,0,0,0.8);
+  position: fixed; top: 0; left: 0; width: 100%; z-index: 100;
+}
+
+/* Logo en la columna 1 */
+.logo {
+  font-size: 3rem;
+  color: var(--main-color);
+  font-weight: 800;
+}
+
+/* Navegación centrada */
+.navbar {
+  display: flex;
+  justify-content: center;
+  gap: 3rem;
+}
+.navbar a {
+  font-size: 1.8rem;
+  color: var(--text-color);
+  font-weight: 500;
+  border-bottom: 3px solid transparent;
+  transition: 0.3s;
+}
+.navbar a:hover,
+.navbar a.active {
+  color: var(--main-color);
+  border-bottom-color: var(--main-color);
+}
+
+/* Botón de idioma en la columna 3 */
+.lang-btn {
+  background: var(--second-bg-color);
+  color: var(--text-color);
+  border: 2px solid var(--main-color);
+  border-radius: 0.4rem;
+  padding: 0.5rem 1rem;
+  font-size: 1.6rem;
+  cursor: pointer;
+}
+
+/* Móvil: apila las tres zonas */
+@media (max-width: 995px) {
+  .header {
+    grid-template-columns: 1fr auto;
+    grid-template-rows: auto auto;
+    grid-template-areas:
+      "logo menu"
+      "nav  nav";
+    padding: 1.5rem 3%;
+  }
+  .logo        { grid-area: logo; }
+  #menu-icono, 
+  .lang-btn    { grid-area: menu; }
+  .navbar {
+    grid-area: nav;
+    flex-direction: column;
+    background: var(--second-bg-color);
+    margin-top: 1rem;
+    padding: 2rem;
+    display: none;
+  }
+  .navbar.active {
+    display: flex;
+  }
+  .navbar a {
+    margin: 1rem 0;
+    font-size: 2rem;
+  }
+}
+
+/* ================================
+   Sección Home
+   ================================ */
+section {
+  min-width: 100vw;
+  padding: 5rem 9%;
+}
+
+.home {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8rem;
+}
+
+.home-img img {
+  width: 15vw;
+  border-radius: 50%;
+  box-shadow: 0 0 25px var(--main-color);
+  transition: transform 0.3s ease, filter 0.3s ease;
+}
+.home-img img:hover {
+  transform: scale(1.01);
+  filter: drop-shadow(0 0 25px var(--main-color));
+}
+
+.home-content h1 {
+  font-size: 6rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.home-content h1 span {
+  color: var(--main-color);
+}
+
+.home-content h3 {
+  font-size: 4rem;
+  margin: 1rem 0;
+  font-weight: 700;
+}
+
+.home-content p {
+  font-size: 1.8rem;
+  font-weight: 500;
+  max-width: 50rem;
+  margin-top: 1.5rem;
+}
+
+/* Tipografía animada */
+.typing-text {
+  font-size: 3.4rem;
+  font-weight: 600;
+  min-width: 28rem;
+}
+.typing-text span {
+  position: relative;
+}
+.typing-text span::before {
+  content: "Software Developer";
+  color: var(--main-color);
+  animation: words 20s infinite;
+}
+.typing-text span::after {
+  content: "";
+  background: var(--bg-color);
+  position: absolute;
+  width: calc(100% + 0.8rem);
+  height: 100%;
+  right: -0.8rem;
+  animation: cursor 0.6s infinite, typing 20s steps(14) infinite;
+}
+@keyframes cursor {
+  to {
+    border-left: 0.3rem solid var(--main-color);
+  }
+}
+@keyframes words {
+  0%,
+  20% {
+    content: "Software Developer";
+  }
+  21%,
+  40% {
+    content: "Web Developer";
+  }
+  41%,
+  60% {
+    content: "Web Designer";
+  }
+  61%,
+  80% {
+    content: "Full Stack Developer";
+  }
+  81%,
+  100% {
+    content: "Mobile App Developer";
+  }
+}
+@keyframes typing {
+  10%,
+  15%,
+  30%,
+  35%,
+  50%,
+  55%,
+  70%,
+  75%,
+  90%,
+  95% {
+    width: 0;
+  }
+  5%,
+  20%,
+  25%,
+  40%,
+  45%,
+  60%,
+  65%,
+  80%,
+  85%,
+  100% {
+    width: calc(100% + 0.8rem);
+  }
+}
+
+/* Iconos sociales */
+.social-icons {
+  margin: 3rem 0;
+}
+.social-icon {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  width: 4rem;
+  height: 4rem;
+  border: 0.2rem solid var(--main-color);
+  border-radius: 50%;
+  font-size: 2rem;
+  color: var(--main-color);
+  margin-right: 1.5rem;
+  transition: all 0.3s ease;
+}
+.social-icon:hover {
+  color: var(--text-color);
+  background: var(--main-color);
+  transform: scale(1.3) translateY(-0.5rem);
+  box-shadow: 0 0 25px var(--main-color);
+}
+
+/* Botones */
+.btn {
+  display: inline-block;
+  padding: 1rem 2.8rem;
+  background: var(--bg-color);
+  border: 0.2rem solid var(--main-color);
+  border-radius: 4rem;
+  color: var(--main-color);
+  font-size: 1.6rem;
+  font-weight: 600;
+  letter-spacing: 0.1rem;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+.btn:hover {
+  background: var(--main-color);
+  color: var(--text-color);
+  transform: scale(1.03);
+  box-shadow: 0 0 25px var(--main-color);
+}
+
+/* ================================
+   Sección Services
+   ================================ */
+.services {
+  background: var(--second-bg-color);
+  padding: 5rem 9%;
+}
+.services .heading {
+  text-align: center;
+  font-size: 24rem;
+  font-size: 3.2rem;
+  color: var(--text-color);
+  margin-bottom: 3rem;
+}
+.services .heading span {
+  color: var(--main-color);
+}
+.services-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(26rem, 1fr));
+  gap: 2.5rem;
+}
+.service-box {
+  background-color: var(--main-color);
+  border-radius: 3rem;
+  overflow: hidden;
+  transition: transform 0.3s ease, background-color 0.3s ease;
+}
+.service-box:hover {
+  background-color: transparent;
+  color: var(--text-color);
+  transform: scale(1.05);
+}
+.service-info {
+  padding: 2.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 100%;
+}
+.service-info h4 {
+  font-size: 2.5rem;
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+}
+.service-info p {
+  font-size: 1.6rem;
+  line-height: 1.5;
+}
+
+/* ================================
+   Media Queries Responsivos
+   ================================ */
+@media (max-width: 995px) {
+  .home {
+    flex-direction: column;
+    gap: 4rem;
+    margin: 5rem 4rem;
+  }
+  .home-content h1 {
+    font-size: 5rem;
+  }
+  .home-img img {
+    width: 70vw;
+    margin-top: 4rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .home {
+    gap: 4rem;
+  }
+}
+
+/* Contenedor general */
+.skills {
+  background: var(--bg-color);
+}
+.skills .heading {
+  text-align: center;
+  font-size: 3.2rem;
+  margin-bottom: 2rem;
+}
+
+/* Caja de skills centrada */
+.skills-container {
+  width: 80%;
+  margin: 0 auto 4rem;
+}
+
+/* Grid para las cards */
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  gap: 2rem;
+}
+
+/* Cada card */
+.skills-grid .bar {
+  background: var(--second-bg-color);
+  padding: 2rem 1rem;
+  border-radius: 1rem;
+  box-shadow: 0 4px 10px var(--main-color);
+  transition: box-shadow 0.3s ease;
+  text-align: center;
+}
+.skills-grid .bar:hover {
+  box-shadow: 0 6px 15px var(--main-color);
+}
+
+/* Contenido interno */
+.skills-grid .bar .info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+.skills-grid .bar .info img {
+  width: 4rem;
+  height: 4rem;
+}
+.skills-grid .bar .info span {
+  font-size: 1.8rem;
+  font-weight: 600;
+  color: var(--text-color);
+}
+
+@media screen and (max-width: 768px) {
+  .skills .container {
+    margin: 0;
+    padding: 0;
+  }
+  .skills .container .row {
+    grid-template-columns: repeat(2, 1fr);
+    margin: 1rem;
+    padding: 2rem 0.2rem 2rem 0.2rem;
+    gap: 1rem;
+  }
+  .skills .container {
+    margin-top: 5px;
+    width: 100%;
+  }
+}
+
+/* ======= Education Timeline ======= */
+.experience {
+  background: var(--second-bg-color);
+  padding: 5rem 9% 8rem;
+}
+.experience .heading {
+  font-size: 5rem;
+  text-align: center;
+  margin-bottom: 4rem;
+  letter-spacing: -0.02em;
+  width: 100%;
+}
+.experience .heading span {
+  color: var(--main-color);
+}
+
+/* Línea central */
+.experience .timeline {
+  position: relative;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.experience .timeline::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 4px;
+  background: rgba(179, 11, 205, 0.2);
+  z-index: 1;
+}
+
+/* Cada bloque */
+.experience .container {
+  position: relative;
+  width: 50%;
+  margin-bottom: 3.5rem;
+}
+.experience .container.right {
+  margin-left: 50%;
+}
+.experience .container.left {
+  margin-right: 50%;
+}
+
+/* Caja roja */
+.experience .container .content {
+  background: var(--main-color);
+  padding: 2rem 2.5rem;
+  border-radius: 0.8rem;
+  color: var(--text-color);
+  position: relative;
+}
+.experience .container.right .content {
+  margin-left: 1.5rem;
+}
+.experience .container.left .content {
+  margin-right: 1.5rem;
+}
+
+/* Flechita apuntando al centro */
+.experience .container::before {
+  content: "";
+  position: absolute;
+  top: 2rem;
+  width: 0;
+  height: 0;
+  border-style: solid;
+  z-index: 2;
+}
+.experience .container.right::before {
+  left: 0;
+  border-width: 10px 0 10px 10px;
+  border-color: transparent transparent transparent var(--main-color);
+}
+.experience .container.left::before {
+  right: 0;
+  border-width: 10px 10px 10px 0;
+  border-color: transparent var(--main-color) transparent transparent;
+}
+
+/* Icono circular sobre la línea */
+.experience .container::after {
+  content: "\f501"; /* graduation-cap */
+  font-family: "Font Awesome 6 Free";
+  font-weight: 900;
+  position: absolute;
+  top: 1.5rem;
+  width: 2.5rem;
+  height: 2.5rem;
+  background: var(--text-color);
+  border: 0.3rem solid var(--main-color);
+  border-radius: 50%;
+  color: var(--main-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 3;
+}
+.experience .container.right::after {
+  left: -1.8rem;
+}
+.experience .container.left::after {
+  right: -1.8rem;
+}
+
+/* Responsive (<768px) */
+@media (max-width: 768px) {
+  .experience .timeline::after {
+    left: 20px;
+    transform: none;
+  }
+  .experience .container {
+    width: 100%;
+    margin: 0 0 2rem;
+    padding-left: 4rem;
+  }
+  .experience .container::before {
+    left: 3.5rem !important;
+    right: auto;
+    border-width: 10px 10px 10px 0;
+    border-color: transparent var(--main-color) transparent transparent;
+  }
+  .experience .container::after {
+    left: 20px !important;
+    right: auto;
+  }
+}
+
+/* Contact section */
+.contact h2 {
+  font-size: 5rem;
+  text-align: center;
+  margin-bottom: 4rem;
+  color: white;
+}
+.contact span{
+  font-size: 5rem;
+  color: var(--main-color);
+}
+.contact form {
+  max-width: 70rem;
+  margin: 1rem auto;
+  margin-bottom: 3rem;
+  text-align: center;
+}
+
+.contact form .input-box {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.contact form .input-box input,
+.contact form textarea {
+  width: 100%;
+  padding: 1.5rem;
+  font-size: 1.6rem;
+  color: var(--text-color);
+  background: var(--bg-color);
+  border-radius: 0.8rem;
+  border: 2px solid var(--main-color);
+  margin: 1rem 0;
+  resize: none;
+}
+
+.comtact form .btn {
+  margin-top: 2rem;
+}
+
+/* Footer */
+.footer {
+  text-align: center;
+  position: relative;
+  bottom: 0;
+  width: 100%;
+  padding: 40px 0;
+  background-color: var(--main-color);
+
+}
+
+.footer .social{
+  text-align: center;
+  padding-bottom: 25px;
+  color: black;
+  list-style: none;
+  padding: 0;
+}
+
+.footer .social a {
+  font-size: 25px;
+  color: black;
+  border: 2px solid black;
+  width: 40px;
+  height: 40px;
+  line-height: 42px;
+  display: inline-block;
+  text-align: center;
+  border-radius: 50%;
+  margin: 0 15px;
+  transition:0.3s ease;
+}
+
+.footer .social a:hover {
+  transform: scale(1.2)translateY(-5px);
+  background: black;
+  color: var(--main-color);
+}
+
+.footer ul{
+  margin-top: 0;
+  padding: 0;
+  font-size: 18px;
+  line-height: 1.8;
+  margin-bottom: 0;
+  text-align: center;
+}
+.footer ul li a{
+  color: black;
+  border-bottom: 3px
+  solid transparent;
+  transition: 0.3s ease;
+
+}
+.footer ul li a:hover{
+  border-bottom: 3px solid black;
+  
+}
+
+.footer ul li{
+  display: inline-block;
+  margin: 0 15px;
+}
+
+.footer .copyright {	
+  text-align: center;
+  color: black;
+  margin-top: 50px;
+  font-size: 16px;
+}
+
+@media (max-width: 1285px) {
+  html{
+    font-size: 55%;
+  }
+  .services-container{
+    padding-bottom: 7rem;
+    grid-template-columns: repeat(2, 1fr);
+    margin: 0 5rem;
+  }
+}
+
+@media (max-width: 991px) {
+  .header {
+    padding: 2rem 5%;
+  }
+  .section {
+    padding: 10rem 5% 2rem;
+  }
+  .services{
+    padding-bottom: 7rem;
+  }
+  .footer {
+    padding: 2rem 5%;
+  }
+}
